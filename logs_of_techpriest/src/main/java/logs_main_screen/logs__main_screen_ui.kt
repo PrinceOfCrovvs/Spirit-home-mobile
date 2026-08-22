@@ -1,4 +1,5 @@
-package logs_UIimport
+package logs_main_screen
+
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,7 +38,8 @@ import com.example.ui_design.CogitatorColors
 import com.example.ui_design.CogitatorColors.CogitatorAccent
 import com.example.ui_design.CogitatorColors.CogitatorBackground
 import com.example.ui_design.CogitatorColors.CogitatorBorder
-import com.example.ui_design.OpusMachinaWithSign
+import com.example.ui_design.CogitatorIcon
+import com.example.ui_design.Picture
 import com.example.ui_design.ScanlineOverlay
 import com.example.ui_design.SignMechanicus
 import java.time.LocalDateTime
@@ -45,8 +47,8 @@ import java.time.format.DateTimeFormatter
 
 @Preview
 @Composable
-fun LogsScreenPreview() {
-    LogsScreen {}
+fun LogsMainScreenPreview() {
+    LogsMainScreen {}
 }
 
 
@@ -55,7 +57,7 @@ data class LogItem(
 )
 
 @Composable
-fun LogsScreen(
+fun LogsMainScreen(
     onBack: () -> Unit
 ) {
     Background {
@@ -92,7 +94,7 @@ fun LogsScreen(
                         )
                     ) {
 
-                        val items = listOf(
+                        val itemsList = listOf(
                             LogItem("Log1"),
                             LogItem("Log2"),
                             LogItem("Log3"),
@@ -115,14 +117,17 @@ fun LogsScreen(
                             contentPadding = PaddingValues(10.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            items(items) { item ->
-
+                            items(
+                                items = itemsList,
+                                key = {log -> log.title}
+                            ) { item ->
                                 val isSelected = item == selectedItem
 
                                 LogBox(
                                     title = item.title,
                                     isSelected = isSelected,
-                                    onClick = {selectedItem = item}
+                                    onClick = {selectedItem = item},
+                                    modifier = Modifier.animateItem()
                                 )
                             }
                         }
@@ -148,7 +153,10 @@ fun LogsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
 
-                            OpusMachinaWithSign()
+                            CogitatorIcon(
+                                picture = Picture.OPUS_MACHINA_WITH_SIGN,
+                                size = 100.dp
+                            )
 
                             Column(
                                 modifier = Modifier
@@ -186,7 +194,12 @@ fun LogsScreen(
                                 )
                             }
 
-                            OpusMachinaWithSign(-1f)
+                            CogitatorIcon(
+                                picture = Picture.OPUS_MACHINA_WITH_SIGN,
+                                size = 100.dp,
+                                directionX = -1f
+                            )
+                            //OpusMachinaWithSign(-1f)
                         }
                     }
 

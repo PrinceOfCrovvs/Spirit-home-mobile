@@ -30,5 +30,6 @@ class FeatureManager(
             prefs[key] = if (active) current + featureName else current - featureName
         }
     }
-
 }
+
+
