@@ -17,7 +17,8 @@ import com.example.ui_design.CogitatorColors.CogitatorAccent
 enum class Picture(val resId: Int) {
     OPUS_MACHINA_FROM_GAME(R.drawable.opus_machina_from_game),
     OPUS_MACHINA_WITH_SIGN(R.drawable.opus_machina),
-    ORDO_REDUCTOR_SIGN(R.drawable.ordo_reductor_sign)
+    ORDO_REDUCTOR_SIGN(R.drawable.ordo_reductor_sign),
+    SIGN_MECHANICUS(R.drawable.sign_of_mechanicus)
 }
 
 
@@ -41,22 +42,9 @@ fun CogitatorIcon(
                 scaleX = directionX,
                 scaleY = directionY
             )
+
     )
 }
-
-//@Composable
-//fun OpusMachinaWithSign(
-//    direction: Float = 1f,
-//) {
-//    Icon(
-//        painter = painterResource(id = R.drawable.opus_machina),
-//        contentDescription = "OpusMachinaIcon",
-//        tint = CogitatorAccent,
-//        modifier = Modifier
-//            .size(100.dp)
-//            .graphicsLayer(scaleX = direction)
-//    )
-//}
 
 @Composable
 fun SignMechanicus(

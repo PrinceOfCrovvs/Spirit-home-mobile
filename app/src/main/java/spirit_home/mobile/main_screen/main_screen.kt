@@ -16,11 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,8 +34,6 @@ import com.example.ui_design.CogitatorColors
 import com.example.ui_design.CogitatorColors.CogitatorAccent
 import com.example.ui_design.CogitatorColors.CogitatorBackground
 import com.example.ui_design.CogitatorColors.CogitatorBorder
-import com.example.ui_design.CogitatorColors.CogitatorInactive
-import com.example.ui_design.CogitatorColors.CogitatorSurface
 import com.example.ui_design.CogitatorColors.CogitatorTextPrimary
 import com.example.ui_design.CogitatorIcon
 import com.example.ui_design.Picture

@@ -42,6 +42,7 @@ import com.example.ui_design.CogitatorColors.CogitatorTextPrimary
 import com.example.ui_design.CogitatorIcon
 import com.example.ui_design.Picture
 import com.example.ui_design.ScanlineOverlay
+import com.example.ui_design.SignMechanicus
 import kotlinx.coroutines.launch
 import spirit_home.mobile.FeatureManager
 
@@ -112,7 +113,8 @@ fun ConfigurationScreen(
                                         coroutineScope.launch {
                                             featureManager.setEnabled(feature.featureName, active)
                                         }
-                                    }
+                                    },
+                                    sign = Picture.SIGN_MECHANICUS
                                 )
 
                             }
@@ -156,6 +158,7 @@ private fun FeatureConfigurationBox(
     title: String,
     isSelected: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    sign: Picture,
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(4.dp)
@@ -202,7 +205,7 @@ private fun FeatureConfigurationBox(
                 contentAlignment = Alignment.Center
             ) {
                 CogitatorIcon(
-                    picture = Picture.ORDO_REDUCTOR_SIGN,
+                    picture = sign,
                     size = 70.dp,
                     tint = CogitatorBorder
                 )

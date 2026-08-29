@@ -22,16 +22,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui_design.Background
 import com.example.ui_design.CogitatorButton
 import com.example.ui_design.CogitatorColors
@@ -45,19 +43,19 @@ import com.example.ui_design.SignMechanicus
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-@Preview
-@Composable
-fun LogsMainScreenPreview() {
-    LogsMainScreen {}
-}
-
-
-data class LogItem(
-    val title: String
+data class LogUIModel(
+    val id: Long,
+    val title: String,
+    val time: LocalDateTime
 )
+
+
+
 
 @Composable
 fun LogsMainScreen(
+    onOpenLog: (id: Long?) -> Unit,
+    viewModel: LogsViewModel = hiltViewModel(),
     onBack: () -> Unit
 ) {
     Background {
@@ -93,23 +91,9 @@ fun LogsMainScreen(
                             shape = RoundedCornerShape(4.dp)
                         )
                     ) {
+                        val items by viewModel.uiLogs.collectAsStateWithLifecycle()
 
-                        val itemsList = listOf(
-                            LogItem("Log1"),
-                            LogItem("Log2"),
-                            LogItem("Log3"),
-                            LogItem("Log4"),
-                            LogItem("Log5"),
-                            LogItem("Log6"),
-                            LogItem("Log7"),
-                            LogItem("Log8"),
-                            LogItem("Log9"),
-                            LogItem("Lo10"),
-                            LogItem("Log11"),
-                            LogItem("Log12"),
-                            )
-
-                        var selectedItem by remember { mutableStateOf<LogItem?>(null) }
+                        val selectedIds by viewModel.selectedLogs.collectAsStateWithLifecycle()
 
                         LazyColumn(
                             modifier = Modifier
@@ -118,15 +102,16 @@ fun LogsMainScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             items(
-                                items = itemsList,
-                                key = {log -> log.title}
+                                items = items,
+                                key = {log -> log.id}
                             ) { item ->
-                                val isSelected = item == selectedItem
+                                val isSelected = selectedIds.contains(item.id)
 
                                 LogBox(
                                     title = item.title,
                                     isSelected = isSelected,
-                                    onClick = {selectedItem = item},
+                                    time = item.time,
+                                    onClick = {viewModel.updateSelectedLogs(item.id)},
                                     modifier = Modifier.animateItem()
                                 )
                             }
@@ -170,7 +155,7 @@ fun LogsMainScreen(
                                     .height(30.dp)
 
                                 CogitatorButton(
-                                    onClick = {},
+                                    onClick = { onOpenLog(null) },
                                     text = "create",
                                     minWidth = 20.dp,
                                     minHeight = 30.dp,
@@ -186,7 +171,7 @@ fun LogsMainScreen(
                                 )
 
                                 CogitatorButton(
-                                    onClick = {},
+                                    onClick = {viewModel.deleteLogs()},
                                     text = "delete",
                                     minWidth = 20.dp,
                                     minHeight = 30.dp,
@@ -199,7 +184,6 @@ fun LogsMainScreen(
                                 size = 100.dp,
                                 directionX = -1f
                             )
-                            //OpusMachinaWithSign(-1f)
                         }
                     }
 
@@ -222,13 +206,6 @@ fun LogsMainScreen(
 }
 
 
-//@Preview
-//@Composable
-//fun LogBoxPreview() {
-//    LogBox(
-//        title = "Test"
-//    )
-//}
 
 
 

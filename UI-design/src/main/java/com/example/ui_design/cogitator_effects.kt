@@ -9,9 +9,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.inset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -55,4 +60,38 @@ fun Background(
     ) {
         content()
     }
+}
+
+
+fun Modifier.maskedOffsetBorder(
+    borderColor: Color,
+    backgroundColor: Color,
+    width: Dp,
+    offset: Dp,
+    cornerRadius: Dp
+) = this.drawWithContent {
+    val strokeWidthPx = width.toPx()
+    val offsetPx = offset.toPx()
+
+    val radiusPx = cornerRadius.toPx()
+    val cornerRadiusObject = CornerRadius(radiusPx, radiusPx)
+
+    inset(
+        horizontal = -offsetPx,
+        vertical = -offsetPx
+    ) {
+        drawRoundRect(
+            color = backgroundColor,
+            cornerRadius = cornerRadiusObject
+        )
+
+        drawRoundRect(
+            color = borderColor,
+            cornerRadius = cornerRadiusObject,
+            style = Stroke(width = strokeWidthPx)
+        )
+    }
+
+
+    drawContent()
 }

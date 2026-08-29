@@ -1,34 +1,41 @@
 package spirit_home.mobile
 
-import LogsFeature
-import LogsFeature.registerGraph
+import android.app.Application
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.navigation.NavGraphBuilder
+import androidx.core.view.WindowCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.HiltAndroidApp
 import spirit_home.mobile.app_configuration.ConfigurationScreen
 import spirit_home.mobile.main_screen.MainScreen
+import javax.inject.Inject
 
+
+@HiltAndroidApp
+class HomeSpiritApplication: Application()
+
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    private val featureManager by lazy {
-        FeatureManager(
-            context = this,
-            available = listOf(
-                LogsFeature
-            ),
-        )
-    }
+    @Inject lateinit var featureManager: FeatureManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+
         setContent { AppNav(featureManager) }
     }
 }
@@ -66,7 +73,7 @@ fun AppNav(
             feature.registerGraph(
                 builder,
                 navController = navController,
-                onBack = {navController.popBackStack()}
+                onBack = {navController.navigate("main_screen")}
             )
         }
 
